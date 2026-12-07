@@ -13,7 +13,7 @@ def create_character(name, strength, intelligence, charisma):
 
     stats = [strength, intelligence, charisma]
 
-    if not all(isinstance(i, int) for i in stats):
+    if not all(isinstance(i, int) and not isinstance(i, bool) for i in stats):
         return "All stats should be integers."
     elif not all(i >= 1 for i in stats):
         return "All stats should be no less than 1."
